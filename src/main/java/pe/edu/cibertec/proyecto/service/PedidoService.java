@@ -241,15 +241,15 @@ public class PedidoService {
     /**
      * Generar número único de pedido
      */
-    private String generarNumeroPedido() {
-        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
-        String random = String.format("%04d", new Random().nextInt(10000));
-        String numeroPedido = "PED-" + timestamp + random;
 
-        // Verificar que no exista
+    private String generarNumeroPedido() {
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyMMddHHmmss"));
+        String random = String.format("%04d", new Random().nextInt(10000));
+        String numeroPedido = "P-" + timestamp + random;
+
         while (pedidoRepository.existsByNumeroPedido(numeroPedido)) {
             random = String.format("%04d", new Random().nextInt(10000));
-            numeroPedido = "PED-" + timestamp + random;
+            numeroPedido = "P-" + timestamp + random;
         }
 
         return numeroPedido;
